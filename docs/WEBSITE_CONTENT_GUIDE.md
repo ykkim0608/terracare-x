@@ -9,3 +9,14 @@ Use UTF-8 and valid JSON with double quotes and no trailing commas. Preview over
 - observations.json accepts sign records with type "sign", date, location, signType, condition and photos. Reserve distinct types sighting, collision and proposal for future datasets. The live map must be maintained separately in Google My Maps.
 - campaigns.json contains status, photos, updates and responses. The last two are arrays of approved text strings. Replace null in impact.json with verified counts only. Keep the Petition supporters key unchanged. Record distribution separately from creation.
 - Add approved HTTPS URLs for form, instagram and youtube in config.js to enable hidden features. Keep absent URLs empty. Add real files to assets/documents before linking from campaigns.html. Verify all links on mobile and desktop.
+
+## V1.1 research releases
+Review the founder draft with Melissa. Set contributions in data/research.json only to verified, approved public text. Keep participant-level records and original sources outside Git. A false flag hides links but cannot protect a committed file.
+
+After separate team approval and metadata review, add only the relevant approved file and set its release key to true in data/research.json.
+
+- prototype → assets/images/research/biorhythm-prototype.jpg (slide 4, retain team credit)
+- paper → assets/documents/research/biorhythm-research-paper.pdf
+- presentation → assets/documents/research/biorhythm-ksef-2027-presentation.pptx
+
+Test over HTTP and verify the files directly. PPTX may open in a local viewer or download depending on the browser. Keep authors in manuscript order. Check aggregate results against the abstract and slides 10–14. Chart widths equal 100 × mean improvement / 16. Update labels and bar widths together. Check the research cards in index.html and research.html together. Do not transfer human thresholds to animal observations.

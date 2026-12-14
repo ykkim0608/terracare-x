@@ -1,0 +1,69 @@
+.study .intro h1{font-size:clamp(36px,4vw,68px);max-width:27ch}
+.study .intro a{color:inherit}
+.study .intro small{flex-wrap:wrap}
+.study .intro p{max-width:54ch}
+.study .content li{margin-bottom:12px}
+.study .content h2,#one-health h2,#featured-research h2{font-size:clamp(30px,3vw,48px);max-width:36ch}
+#featured-research>p{max-width:76ch}
+.pair,.connections,.metrics,.bridge,.inputs{display:grid;gap:18px;margin:28px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair article,.connections a,.metrics>div,.plot,.wildtrack{padding:clamp(18px,2vw,32px);background:#f9faf5;border:1px solid var(--line);border-radius:12px}
+.pair article{display:flex;flex-direction:column;align-items:flex-start}
+.pair article+article{background:#edf3e9}
+.pair svg{border-radius:8px;background:var(--forest);display:block;width:100%;height:135px;padding:8px}
+.pair article+article svg{background:#d8e6d2}
+.pair small{margin:22px 0 0;font-size:11px;letter-spacing:1.3px}
+.pair h3{font-size:clamp(26px,2.2vw,38px);margin-bottom:0}
+.pair .btn{margin-top:auto}
+[data-prototype]{width:100%}
+[data-prototype] figure{margin:0 auto 24px;max-width:630px}
+[data-prototype] img{width:100%;border-radius:8px;display:block}
+figcaption{margin-top:14px;font-size:15px}
+.connections,.bridge{grid-template-columns:repeat(3,minmax(0,1fr))}
+.connections a,.wildtrack{display:block;text-decoration:none;font-weight:400}
+.connections b,.inputs b{display:block;margin-bottom:8px}
+.connections b{font:25px Georgia,serif}
+.connections a:hover,.wildtrack:hover{border-color:var(--sage)}
+.bridge,.flow{padding:0;list-style:none;text-align:center}
+.bridge{counter-reset:stage;gap:3px}
+.bridge li,.flow li,.wildtrack{background:var(--forest);color:white;padding:17px}
+.bridge li:before{counter-increment:stage;content:counter(stage,decimal-leading-zero) "  /  ";color:#c9dcb4}
+.bridge li:nth-child(n+4),.flow li:nth-child(even){background:#e3ecdf;color:var(--forest)}
+.bridge li:nth-child(n+4):before{color:var(--green)}
+.flow{margin:28px auto;max-width:840px}
+.flow li{position:relative;border-radius:8px}
+.flow li+li{margin-top:35px}
+.flow li+li:before{content:"↓";color:var(--green);position:absolute;top:-35px;left:49%;font-size:21px}
+.inputs{grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));margin:0}
+code{display:block;padding:18px 0;font-size:16px;color:var(--green)}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.metrics b{display:block;font:clamp(32px,3vw,48px) Georgia;color:var(--green)}
+.plot{margin:30px 0}
+.plot h3{margin-top:0}
+.range,.barlabel,.ticks{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.range span{background:var(--sage);flex:1;height:4px;border-inline:6px solid var(--forest)}
+.track{background:#dfe6de;margin:6px 0 12px}
+.track div{background:var(--green);height:30px}
+.track:nth-last-child(3) div{background:#895d2e}
+.ticks{font-size:13px}
+.compare{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left}
+.compare caption{text-align:left;font-weight:bold;padding:16px 0}
+.compare th,.compare td{padding:14px;border:1px solid #cedaca;vertical-align:top}
+.compare thead{background:var(--forest);color:white}
+.compare tbody tr:nth-child(even){background:#f4f6ee}
+[data-file] .btn{margin:5px}
+#projects+section{background:white}
+@media(max-width:800px){
+.metrics,.bridge{grid-template-columns:repeat(2,minmax(0,1fr))}
+.connections,.pair{grid-template-columns:1fr}
+.study .intro small{display:block}
+}
+@media(max-width:550px){
+.compare,.compare tbody,.compare td,.compare th,.compare tr{display:block;width:100%}
+.compare thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.compare tbody th{background:var(--forest);color:white}
+.compare td:before{display:block;font-weight:bold;color:var(--green);content:"Human study"}
+.compare td:last-child:before{content:"Animal proposal"}
+.metrics,.bridge{gap:6px;font-size:14px}
+.metrics>div{padding:12px}
+.barlabel{font-size:14px}
+}
