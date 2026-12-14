@@ -1,0 +1,47 @@
+[
+  {
+    "title": "American Robin",
+    "scientific": "Turdus migratorius",
+    "category": "Birds",
+    "example": true,
+    "date": "",
+    "location": "",
+    "habitat": "",
+    "behavior": "",
+    "weather": "",
+    "threats": "",
+    "notes": "",
+    "photos": [],
+    "videos": []
+  },
+  {
+    "title": "Eastern Gray Squirrel",
+    "scientific": "Sciurus carolinensis",
+    "category": "Mammals",
+    "example": true,
+    "date": "",
+    "location": "",
+    "habitat": "",
+    "behavior": "",
+    "weather": "",
+    "threats": "",
+    "notes": "",
+    "photos": [],
+    "videos": []
+  },
+  {
+    "title": "Canada Goose",
+    "scientific": "Branta canadensis",
+    "category": "Birds",
+    "example": true,
+    "date": "",
+    "location": "",
+    "habitat": "",
+    "behavior": "",
+    "weather": "",
+    "threats": "",
+    "notes": "",
+    "photos": [],
+    "videos": []
+  }
+]

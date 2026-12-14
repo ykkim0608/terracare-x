@@ -1,0 +1,1 @@
+V1.0 — Initial website architecture, branding, core project pages, wildlife map integration, campaign links, animal welfare experiences, archive structure, research hub, field journal, and GitHub Pages deployment documentation.
