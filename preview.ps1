@@ -1,6 +1,6 @@
 # Local-only static preview. No installation or build required.
 param([int]$Port = 8000)
-$types = @{'.html'='text/html; charset=utf-8';'.css'='text/css';'.js'='text/javascript';'.json'='application/json';'.png'='image/png';'.svg'='image/svg+xml';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.webp'='image/webp';'.pptx'='application/vnd.openxmlformats-officedocument.presentationml.presentation';'.pdf'='application/pdf';'.mp4'='video/mp4'}
+$types = @{'.html'='text/html; charset=utf-8';'.css'='text/css';'.ttf'='font/ttf';'.js'='text/javascript';'.json'='application/json';'.png'='image/png';'.svg'='image/svg+xml';'.jpg'='image/jpeg';'.jpeg'='image/jpeg';'.webp'='image/webp';'.pptx'='application/vnd.openxmlformats-officedocument.presentationml.presentation';'.pdf'='application/pdf';'.mp4'='video/mp4'}
 $server = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback,$Port)
 $server.Start()
 Write-Host "Preview at http://127.0.0.1:$Port/ - Ctrl+C to stop"

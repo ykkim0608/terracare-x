@@ -12,7 +12,7 @@ $('header').innerHTML = `<a class="skip" href="#main">Skip to content</a>${logo}
 <button id="menu" aria-expanded="false" aria-controls="nav">☰ Menu</button>
 <nav id="nav">${links.slice(0,4).join('')}<details><summary>Explore</summary><div>${links.slice(4,8).join('')}</div></details>${links.slice(8).join('')}</nav>`
 $('footer').innerHTML = `<div>${logo}<p>Student-led conservation in Bethlehem, NY<br>Founded by ${site.founder}</p>
-<em>Deer artwork generated with AI</em></div><div>${links.slice(0,5).join('')}</div><div>${links.slice(5).join('')}
+<em>Wildlife illustrations generated with AI</em></div><div>${links.slice(0,5).join('')}</div><div>${links.slice(5).join('')}
 ${['instagram','youtube'].filter(k=>site[k]).map(k=>'<a data-link="'+k+'">'+k+'</a>').join('')}</div>`
 if ($('[data-founder]')) $('[data-founder]').textContent=site.founder
 const menu=$('#menu'), nav=$('#nav'), more=$('nav details')
