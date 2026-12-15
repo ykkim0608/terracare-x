@@ -13,11 +13,11 @@ try {
             $stream = $client.GetStream()
             $reader = [IO.StreamReader]::new($stream)
             $line = $reader.ReadLine()
-            if ($line -notmatch '^GET /([^ ?]*)(?:\?[^ ]*)? HTTP/') { continue }
+            if ($line -notmatch '^(?:GET|HEAD) /([^ ?]*)(?:\?[^ ]*)? HTTP/') { continue }
             $file = [Uri]::UnescapeDataString($Matches[1])
             while ($reader.ReadLine()) {}
             if (!$file) { $file = 'index.html' }
-            if ($file -notmatch '^(?:[a-z0-9-]+\.html|(?:assets|data)/[\w ./-]+)$' -or $file.Contains('..')) { $file = 'missing' }
+            if ($file -notmatch '^(?:[a-z0-9-]+\.html|(?:assets|data|tools)/[\w ./-]+)$' -or $file.Contains('..')) { $file = 'missing' }
             $path = Join-Path $PSScriptRoot $file
             $mime = $types[[IO.Path]::GetExtension($file)]
             $status = '200 OK'
@@ -29,7 +29,7 @@ try {
             $bytes = [IO.File]::ReadAllBytes($path)
             $head = [Text.Encoding]::ASCII.GetBytes("HTTP/1.1 $status`r`nContent-Type: $mime`r`nContent-Length: $($bytes.Length)`r`nConnection: close`r`n`r`n")
             $stream.Write($head,0,$head.Length)
-            $stream.Write($bytes,0,$bytes.Length)
+            if ($line.StartsWith('GET ')) { $stream.Write($bytes,0,$bytes.Length) }
         } catch { Write-Verbose $_ } finally { $client.Close() }
     }
 } finally { $server.Stop() }

@@ -1,0 +1,17 @@
+main{max-width:1080px;margin:auto;padding:34px 5% 100px}
+h1{font-size:clamp(36px,6vw,62px);color:var(--forest);margin:24px 0}
+#message{position:sticky;top:0;background:#fff1ae;padding:14px;z-index:3;border-radius:12px}
+.controls,.entry{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.controls a{grid-column:1/-1}
+#drop{padding:26px 14px;border:dashed 2px var(--sage);margin:20px 0;text-align:center;border-radius:20px}
+#drop p{margin-bottom:0}
+#drop.over{background:#e3f6ec}
+.entry{background:white;padding:18px;border-radius:18px;border:1px solid var(--line);margin:18px 0}
+.entry img{max-height:235px;width:100%;object-fit:contain;grid-row:span 3;align-self:center}
+label{min-width:0;font-weight:600}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px;border-radius:10px;border:1px solid var(--sage);background:white;font:inherit;color:var(--ink)}
+.entry div{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.entry button,#export{padding:10px 15px;background:var(--green)}
+button:disabled{opacity:.45;cursor:default}
+#downloads a{display:block;padding:8px}
+@media(max-width:640px){.entry,.controls{grid-template-columns:1fr}}

@@ -8,7 +8,7 @@
     "observed": "",
     "learned": "",
     "questions": "",
-    "photos": []
+    "id": "teatown"
   },
   {
     "date": "February 18, 2026",
@@ -19,7 +19,7 @@
     "observed": "",
     "learned": "",
     "questions": "",
-    "photos": []
+    "id": "intensive"
   },
   {
     "date": "January–February 2026",
@@ -30,7 +30,7 @@
     "observed": "",
     "learned": "",
     "questions": "",
-    "photos": []
+    "id": "fourh"
   },
   {
     "date": "",
@@ -41,7 +41,7 @@
     "observed": "",
     "learned": "",
     "questions": "",
-    "photos": []
+    "id": "shelter"
   },
   {
     "date": "",
@@ -52,6 +52,6 @@
     "observed": "",
     "learned": "",
     "questions": "",
-    "photos": []
+    "id": "roads"
   }
 ]

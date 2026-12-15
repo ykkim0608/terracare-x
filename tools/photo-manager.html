@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="../assets/icons/favicon.svg"><title>Photo Manager | TERRACARE X</title>
+<link rel="stylesheet" href="../assets/css/styles.css"><link rel="stylesheet" href="../assets/css/meadow.css">
+<link rel="stylesheet" href="manager.css">
+<script defer src="../assets/js/photos.js"></script><script defer src="manager.js"></script></head>
+<body><main><a href="../index.html">← TERRACARE X</a><h1>Photo Manager</h1>
+<p id="message" role="status">Local preview only. Open this tool through localhost.</p>
+<div id="editor" hidden>
+<div class="controls">
+<label>1 · Website page<select id="page"></select></label>
+<label>2 · Activity<select id="activity"></select></label>
+<a id="visit" target="_blank" rel="noopener">Review page ↗</a></div>
+<div id="drop"><button id="choose">Choose Photos</button>
+<input id="picker" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<p>Drop JPG, PNG or WebP here. Select one or several. Each copy is resized to at most 1,800 px and saved as JPEG.</p></div>
+<div id="cards"></div>
+<p>Only add photos cleared for publication. Crop out faces without consent, private documents, addresses, license numbers, signatures and sensitive wildlife locations. Original files stay untouched.</p>
+<label><input type="checkbox" id="permission"> I checked the photos and text for permission and privacy.</label>
+<div class="actions"><button id="save">Save to project folder</button><button id="export">Export files</button></div>
+<p>In Chrome or Edge, choose the TERRACARE X folder containing index.html and grant write access. Saving updates all edited activities. Refresh the website after saving. Removing a photo unlinks it only. The old file remains accessible until separately removed.</p>
+<div id="downloads"></div>
+</div></main></body></html>

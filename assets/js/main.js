@@ -2,7 +2,7 @@ const $ = selector => document.querySelector(selector)
 const pages = {
   index:'Home', about:'About', 'wildlife-protection':'Wildlife Protection',
   campaigns:'Campaigns', archive:'Silent Species Archive', 'animal-welfare':'Animal Welfare',
-  research:'Research', awards:'Honors & Awards', journal:'Field Journal','get-involved':'Get Involved'
+  research:'Research', awards:'Honors & Credentials', journal:'Field Journal','get-involved':'Get Involved'
 }
 const current = location.pathname.split('/').pop() || 'index.html'
 const links = Object.entries(pages).map(([path,name]) =>
@@ -57,7 +57,6 @@ if($('#share')){
 
 // Records are maintained locally. Escape text before adding markup.
 const esc=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const photos=items=>(items||[]).map(p=>`<img loading="lazy" src="${esc(p.src)}" alt="${esc(p.alt)}">`).join('')
 async function load(id,file,render){
   const box=$('#'+id)
   if(!box)return
@@ -73,18 +72,28 @@ load('impact','impact',(box,data)=>{
 })
 load('signs','observations',(box,data)=>{
   const signs=data.filter(x=>x.type==='sign')
-  if(signs.length) box.innerHTML=signs.map(s=>`<article>${photos(s.photos)}<h3>${esc(s.location)}</h3>${[s.date,s.signType,s.condition].map(esc).join(' · ')}</article>`).join('')
+  if(signs.length) box.innerHTML=signs.map(s=>`<article><h3>${esc(s.location)}</h3>${[s.date,s.signType,s.condition].map(esc).join(' · ')}</article>`).join('')
 })
 load('campaign','campaigns',(box,c)=>{
   box.innerHTML=`<h3>Petition updates · ${esc(c.status)}</h3>${c.updates.map(esc).join('<br>')||'Updates pending.'}
   <p id="supporters">Verified supporter count pending.</p><h3>Community responses</h3>${c.responses.map(esc).join('<br>')||'No verified responses published.'}
-  ${photos(c.photos)||'<div class="photo">Campaign photographs forthcoming</div>'}`
+  `
   load('supporters','impact',(el,data)=>el.textContent='Petition supporters · '+(data['Petition supporters']??'Data to be updated'))
 })
-load('awards','awards',(box,data)=>{
-  box.className='timeline'
-  box.innerHTML=data.map(a=>`<article><small>${esc(a.year)} · ${esc(a.type)}</small><h2>${esc(a.title)}</h2>${esc(a.description)}
-    ${a.url?.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(a.url)+'">Exhibition website ↗</a>':''}</article>`).join('')
+const credentialGroups={awards:'Research & Conservation Awards',licenses:'Licenses & Certifications',recognitions:'Relevant Recognitions'}
+for(const target of ['license','awards'])load(target,'awards',(box,{license,entries})=>{
+  const issued=license.status==='License Issued' && license.verified===true && !!license.date
+  if(target==='license'){
+    box.textContent='Status · '+(license.status==='License Issued'&&!issued?'Pending verification':license.status)
+    const completed={'Exam Passed':2,'Interview Completed':3,'Application Submitted':4}[license.status] || (issued?5:0)
+    box.nextElementSibling.querySelectorAll('li').forEach((li,i)=>{if(i<completed)li.prepend('✓ ')})
+    return
+  }
+  if(issued)entries.push({...license,group:'licenses',title:'New York State Wildlife Rehabilitator License',issuer:'NYSDEC',type:'License',description:'Wildlife rehabilitation license issued by New York State.'})
+  box.innerHTML=Object.entries(credentialGroups).map(([group,title])=>{
+    const records=entries.filter(x=>x.group===group&&x.verified===true&&x.title&&x.issuer&&x.date&&x.type)
+    return '<h2>'+title+'</h2>'+(records.map(x=>`<article><small>${esc(x.date)} · ${esc(x.type)}</small><h3>${esc(x.title)}</h3><b>${esc(x.issuer)}</b><p>${esc(x.description)}</p>${x.url?.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Official reference ↗</a>':''}</article>`).join('')||'<p>No verified entries yet.</p>')+'<div data-gallery="'+group+'" data-eligible="'+!!records.length+'"></div>'+ (group==='licenses'&&issued?'<div data-gallery="license" data-source="animal-welfare"></div>':'')
+  }).join('')
 })
 for(const id of ['species','journal'])load(id,id,(box,data)=>{
   const archive=id==='species'
@@ -95,11 +104,10 @@ for(const id of ['species','journal'])load(id,id,(box,data)=>{
     box.innerHTML=data.filter(x=>category==='All'||x.category===category).map(x=>{
       const fields=archive?{habitat:'Habitat',behavior:'Behavior',weather:'Weather',threats:'Potential threats',notes:'Field notes'}:{observed:'What I Observed',learned:'What I Learned',questions:'Questions for Further Exploration'}
       const notes=Object.entries(fields).map(([key,label])=>`<p><b>${label}</b><br>${esc(x[key]||'Awaiting Melissa’s notes')}</p>`).join('')
-      return `<article>${archive?photos(x.photos)||'<div class="photo">'+esc(x.category)+' · Photo pending</div>':''}
-      <small>${x.example?'Suggested subject · Example':esc(x.date||'Date pending')+' · '+esc(x.category)}</small>
-      <h3>${esc(x.title)}</h3><i>${esc(x.scientific||x.location)}</i>
+      return `<article>      <small>${x.example?'Suggested subject · Example':esc(x.date||'Date pending')+' · '+esc(x.category)}</small>
+      <h3>${esc(x.title)}</h3><i>${esc(x.scientific||x.location)}</i><div data-gallery="${esc(x.id)}"></div>
       <p>${esc(archive?x.location:x.description)}</p>
-      ${x.example?'':`<details><summary>Field notes & media</summary>${notes}${archive?'':photos(x.photos)||'Photos forthcoming'}
+      ${x.example?'':`<details><summary>Field notes</summary>${notes}
       ${(x.videos||[]).map(v=>'<video controls preload="none" src="'+esc(v)+'"></video>').join('')}</details>`}</article>`
     }).join('')||'<p>No records in this category yet.</p>'
   }

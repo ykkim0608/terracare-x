@@ -26,7 +26,7 @@ async function researchMaterials(){
     const section=document.createElement('section')
     section.innerHTML='<h2>My Research Contributions</h2>'
     section.append(contributions)
-    document.querySelector('.study .content section').after(section)
+    document.querySelector('.study .content section').append(section)
   }
   const files={
     paper:['biorhythm-research-paper.pdf','Read Research Paper','Download PDF'],
@@ -37,7 +37,7 @@ async function researchMaterials(){
     if(release[key]!==true) continue
     const [file,view,download]=files[key]
     const url='assets/documents/research/'+file
-    const check=await fetch(url,{method:'HEAD'})
+    const check=await fetch(url,{method:'HEAD',cache:'no-store'})
     if(!check.ok || check.headers.get('Content-Type')?.includes('text/html')) continue
     slot.replaceChildren()
     for(const label of [view, download]){

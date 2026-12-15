@@ -8,3 +8,14 @@ V1.0 — Initial website architecture, branding, core project pages, wildlife ma
 - Connected personalized baseline methodology to future animal welfare research.
 - Strengthened the TERRACARE X One Health narrative.
 - Preserved existing wildlife conservation and community advocacy content.
+
+### V1.2 — Content Refinement and Photo Management
+
+- Simplified BioRhythm and Animal BioRhythm research content.
+- Improved the connection between human individual differences and animal welfare.
+- Refocused Honors & Credentials on TERRACARE X-related achievements.
+- Added the Wildlife Rehabilitation licensing journey.
+- Added activity-specific photo galleries.
+- Implemented local photo selection and content management features.
+- Improved future website maintenance for Melissa.
+- Preserved GitHub Pages compatibility.

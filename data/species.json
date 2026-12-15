@@ -11,8 +11,8 @@
     "weather": "",
     "threats": "",
     "notes": "",
-    "photos": [],
-    "videos": []
+    "videos": [],
+    "id": "robin"
   },
   {
     "title": "Eastern Gray Squirrel",
@@ -26,8 +26,8 @@
     "weather": "",
     "threats": "",
     "notes": "",
-    "photos": [],
-    "videos": []
+    "videos": [],
+    "id": "squirrel"
   },
   {
     "title": "Canada Goose",
@@ -41,7 +41,7 @@
     "weather": "",
     "threats": "",
     "notes": "",
-    "photos": [],
-    "videos": []
+    "videos": [],
+    "id": "goose"
   }
 ]
