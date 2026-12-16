@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "id": "662db25a-00b0-42ce-a193-90f4b595b228",
+    "page": "campaigns",
+    "activity": "cardActivity",
+    "path": "assets/images/campaigns/662db25a-00b0-42ce-a193-90f4b595b228.jpg",
+    "title": "Wildlife Emergency Awareness Card",
+    "date": "",
+    "caption": "An educational QR code card designed to help community members respond safely to injured wildlife and access local wildlife rehabilitation resources.",
+    "alt": "Green wildlife emergency awareness card featuring safety instructions, emergency contact information, and a QR code.",
+    "credit": "Bethlehem Central High School Animal Advocacy Club",
+    "order": 1,
+    "displayMode": "original",
+    "qrBounds": [273, 956, 365, 383],
+    "cover": true
+  }
+]

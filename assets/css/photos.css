@@ -55,3 +55,22 @@
 #recovery .notice{max-width:none}
 .mission h2{font-size:clamp(26px,2.15vw,38px)}
 .mission .pillars{align-self:center}
+
+/* Keep cover framing for photography. Document corners must remain visible. */
+.album img[data-mode="contain"],.album img[data-mode="original"]{object-fit:contain;border-radius:0}
+.album figure img[data-mode="original"]{height:auto;max-height:none}
+.album figure img[data-mode="original"],
+.tracks article .representative .album figure:first-child img[data-mode="original"]{aspect-ratio:auto}
+.lightbox{width:fit-content;max-height:94dvh;overflow:auto}
+.lightbox img{width:auto;height:auto;max-height:72dvh}
+.lightbox a{display:inline-block;padding:8px;font-size:15px}
+.lightbox p,.album figcaption{overflow-wrap:anywhere}
+.album button:focus-visible,.lightbox :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+.image-frame{display:block;position:relative}
+.quiet-zone{position:absolute;pointer-events:none}
+.lightbox .image-frame{width:fit-content;max-width:100%;margin:12px auto}
+.lightbox .image-frame img{margin:0}
+.lightbox.zoomed .image-frame,.lightbox.zoomed img{max-width:none;max-height:none}
+.lightbox.zoomed{width:94vw}
+.lightbox.zoomed img{min-width:100%}

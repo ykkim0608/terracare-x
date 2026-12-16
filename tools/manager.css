@@ -15,3 +15,11 @@ input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:10px
 button:disabled{opacity:.45;cursor:default}
 #downloads a{display:block;padding:8px}
 @media(max-width:640px){.entry,.controls{grid-template-columns:1fr}}
+
+.entry{grid-template-columns:repeat(2,minmax(0,1fr))}
+.entry img{min-width:0;align-self:start;grid-row:span 5;background:#f1f6ef}
+.entry img[data-mode="cover"],.entry img[data-mode="contain"]{aspect-ratio:3/2}
+.entry img[data-mode="cover"]{object-fit:cover}
+.entry img[data-mode="original"]{max-height:none;height:auto;aspect-ratio:auto}
+.entry select{font-size:15px}
+@media(max-width:640px){.entry{grid-template-columns:minmax(0,1fr)}.entry img{grid-row:auto}}

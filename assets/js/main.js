@@ -98,12 +98,11 @@ const credentialGroups={awards:'Research & Conservation Awards',licenses:'Licens
 for(const target of ['license','awards'])load(target,'awards',(box,{license,entries})=>{
   const issued=license.status==='License Issued' && license.verified===true && !!license.date
   if(target==='license'){
-    box.textContent='Status · '+(license.status==='License Issued'&&!issued?'Pending verification':license.status)
-    const completed={'Exam Passed':2,'Interview Completed':3,'Application Submitted':4}[license.status] || (issued?5:0)
-    box.nextElementSibling.querySelectorAll('li').forEach((li,i)=>{if(i<completed)li.prepend('✓ ')})
+    box.textContent=issued?'License Issued · '+license.validity:'Status · '+(license.status==='License Issued'&&!issued?'Pending verification':license.status)
+    if(issued)box.nextElementSibling.querySelectorAll('li').forEach(li=>li.prepend('✓ '))
     return
   }
-  if(issued)entries.push({...license,group:'licenses',title:'New York State Wildlife Rehabilitator License',issuer:'NYSDEC',type:'License',description:'Wildlife rehabilitation license issued by New York State.'})
+  if(issued)entries.push({...license,group:'licenses',date:'Received '+license.date,issuer:'New York State Department of Environmental Conservation (NYSDEC)',type:'License',description:license.validity+'.'})
   box.innerHTML=Object.entries(credentialGroups).map(([group,title])=>{
     const records=entries.filter(x=>x.group===group&&x.verified===true&&x.title&&x.issuer&&x.date&&x.type)
     return '<h2>'+title+'</h2>'+(records.map(x=>`<article><small>${esc(x.date)} · ${esc(x.type)}</small><h3>${esc(x.title)}</h3><b>${esc(x.issuer)}</b><p>${esc(x.description)}</p>${x.url?.startsWith('https://')?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.url)+'">Official reference ↗</a>':''}</article>`).join('')||'<p>No verified entries yet.</p>')+'<div data-gallery="'+group+'" data-eligible="'+!!records.length+'"></div>'+ (group==='licenses'&&issued?'<div data-gallery="license" data-source="animal-welfare"></div>':'')

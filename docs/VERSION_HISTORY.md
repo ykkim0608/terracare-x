@@ -38,3 +38,11 @@ V1.0 — Initial website architecture, branding, core project pages, wildlife ma
 
 - Corrected the earlier petition attribution. Melissa Cheon’s published petition concerns prolonged animal tethering in New York. Wildlife-Safe Bethlehem is a separate road safety initiative.
 - Linked Home, Campaigns and Get Involved to the corrected campaign. Added dated reach data and dedicated photo albums.
+
+### V1.6 — Class I Wildlife Rehabilitator License
+
+- Updated Animal Welfare, Honors & Credentials, About and Campaigns to reflect the issued license. The October receipt date is separate from the September start of validity. Private documents remain outside the site.
+
+### V1.7 — Gallery display modes
+
+- Preserved the complete emergency card, added per-image framing and live previews, and improved document imports and full-size viewing.

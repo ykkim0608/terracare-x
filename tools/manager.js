@@ -56,7 +56,18 @@ async function startManager(){
       const img=element('img')
       img.src=pending.get(p.path)?.url||savedPreviews.get(p.path)||'../'+p.path
       img.alt=p.alt||'Photo preview'
-      card.append(img)
+      const modeLabel=element('label','Image Display Mode')
+      const mode=element('select')
+      for(const [value,label] of Object.entries(displayModes))mode.add(new Option(label,value))
+      mode.value=photoMode(p)
+      img.dataset.mode=mode.value
+      mode.onchange=()=>{
+        p.displayMode=mode.value
+        img.dataset.mode=mode.value
+        changed()
+      }
+      modeLabel.append(mode)
+      card.append(img,modeLabel)
       for(const [key,label] of Object.entries({title:'Photo title',date:'Activity date',caption:'Caption',alt:'Alternative text (required)',credit:'Photographer / credit'})){
         const field=element('label',label)
         const input=element(key==='caption'?'textarea':'input')
@@ -107,7 +118,11 @@ async function startManager(){
       for(const file of files){
         if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Please choose JPEG, PNG or WebP.')
         const image=await createImageBitmap(file,{imageOrientation:'from-image'})
-        const scale=Math.min(1,1800/Math.max(image.width,image.height))
+        const record=replace||{page:page.value,activity:activity.value}
+        const displayMode=photoMode(record,file.name)
+        const documentCopy=displayMode!=='cover'||documentImage(record,file.name)
+        const maxEdge=documentCopy?4096:1800
+        const scale=Math.min(1,maxEdge/Math.max(image.width,image.height))
         const canvas=element('canvas')
         canvas.width=Math.max(1,Math.round(image.width*scale))
         canvas.height=Math.max(1,Math.round(image.height*scale))
@@ -116,18 +131,20 @@ async function startManager(){
         ctx.fillRect(0,0,canvas.width,canvas.height)
         ctx.drawImage(image,0,0,canvas.width,canvas.height)
         image.close()
-        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.86))
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,documentCopy?'image/png':'image/jpeg',.86))
         if(!blob)throw Error('The browser could not encode this photo.')
         const id=crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('')
-        const path='assets/images/'+(activity.value==='hero'?'hero':albums[page.value][1])+'/'+id+'.jpg'
+        const path='assets/images/'+(activity.value==='hero'?'hero':albums[page.value][1])+'/'+id+(documentCopy?'.png':'.jpg')
         pending.set(path,{blob,url:URL.createObjectURL(blob)})
         if(replace){
           release(replace.path)
           replace.path=path
+          delete replace.qrBounds
+          replace.displayMode=displayMode
           replace.alt=''
         }else{
           const n=group().length
-          manifest.push({id,page:page.value,activity:activity.value,path,title:'',date:'',caption:'',alt:'',credit:'',order:n+1,cover:n===0})
+          manifest.push({id,displayMode,page:page.value,activity:activity.value,path,title:'',date:'',caption:'',alt:'',credit:'',order:n+1,cover:n===0})
         }
         changed()
       }
