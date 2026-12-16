@@ -1,0 +1,12 @@
+{
+  "card": {
+    "publicationApproved": false,
+    "safetyReviewed": false,
+    "previewApproved": false
+  },
+  "guide": {
+    "publicationApproved": false,
+    "safetyReviewed": false,
+    "previewApproved": false
+  }
+}

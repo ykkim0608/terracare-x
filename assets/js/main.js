@@ -13,7 +13,7 @@ $('header').innerHTML = `<a class="skip" href="#main">Skip to content</a>${logo}
 <nav id="nav">${links.slice(0,4).join('')}<details><summary>Explore</summary><div>${links.slice(4,8).join('')}</div></details>${links.slice(8).join('')}</nav>`
 $('footer').innerHTML = `<div>${logo}<p>Student-led conservation in Bethlehem, NY<br>Founded by ${site.founder}</p>
 <em>Wildlife illustrations generated with AI</em></div><div>${links.slice(0,5).join('')}</div><div>${links.slice(5).join('')}
-${['instagram','youtube'].filter(k=>site[k]).map(k=>'<a data-link="'+k+'">'+k+'</a>').join('')}</div>`
+${['instagram','youtube'].filter(k=>site[k]).map(k=>'<a data-link="'+k+'">'+(k==='instagram'?'Instagram ↗':'YouTube ↗')+'</a>').join('')}</div>`
 if ($('[data-founder]')) $('[data-founder]').textContent=site.founder
 const menu=$('#menu'), nav=$('#nav'), more=$('nav details')
 function toggle(open){
@@ -66,19 +66,30 @@ async function load(id,file,render){
     render(box,await res.json())
   }catch{box.textContent='Records temporarily unavailable. Please try again using the hosted site.'}
 }
+const verifiedCount=n=>Number.isSafeInteger(n)&&n>=0
 load('impact','impact',(box,data)=>{
+  const counts=Object.entries(data).filter(([,n])=>verifiedCount(n))
+  if(!counts.length)return
+  box.hidden=false
   box.className='grid'
-  box.innerHTML=Object.entries(data).map(([label,n])=>`<article><b>${esc(label)}</b><br>${esc(n??'Data to be updated')}</article>`).join('')
+  box.innerHTML=counts.map(([label,n])=>`<article><b>${esc(label)}</b><br>${esc(n)}</article>`).join('')
 })
 load('signs','observations',(box,data)=>{
   const signs=data.filter(x=>x.type==='sign')
   if(signs.length) box.innerHTML=signs.map(s=>`<article><h3>${esc(s.location)}</h3>${[s.date,s.signType,s.condition].map(esc).join(' · ')}</article>`).join('')
 })
 load('campaign','campaigns',(box,c)=>{
-  box.innerHTML=`<h3>Petition updates · ${esc(c.status)}</h3>${c.updates.map(esc).join('<br>')||'Updates pending.'}
-  <p id="supporters">Verified supporter count pending.</p><h3>Community responses</h3>${c.responses.map(esc).join('<br>')||'No verified responses published.'}
-  `
-  load('supporters','impact',(el,data)=>el.textContent='Petition supporters · '+(data['Petition supporters']??'Data to be updated'))
+  box.innerHTML=`<p>Petition status · ${esc(c.status)}</p>
+    ${c.updates.length?'<h3>Petition updates</h3>'+c.updates.map(esc).join('<br>'):''}
+    <p id="supporters" hidden></p>
+    ${c.responses.length?'<h3>Community responses</h3>'+c.responses.map(esc).join('<br>'):''}`
+  load('supporters','impact',(el,data)=>{
+    const n=data['Petition supporters']
+    if(verifiedCount(n)){
+      el.hidden=false
+      el.textContent='Petition supporters · '+n
+    }
+  })
 })
 const credentialGroups={awards:'Research & Conservation Awards',licenses:'Licenses & Certifications',recognitions:'Relevant Recognitions'}
 for(const target of ['license','awards'])load(target,'awards',(box,{license,entries})=>{

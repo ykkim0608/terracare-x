@@ -1,6 +1,9 @@
 # TERRACARE X
 
-A Bethlehem, New York conservation initiative founded by Melissa Cheon. Twelve English pages cover wildlife protection, One Health, community campaigns, welfare education, research, honors, an archive and field journal. Features include a Google My Maps embed, category filters, native sharing and copy link, responsive navigation and an original leaf and paw logo.
+A Bethlehem, New York conservation initiative founded by Melissa Cheon. Eleven English pages cover wildlife protection, One Health, community campaigns, welfare education, research, honors, an archive and field journal. Features include a Google My Maps embed, category filters, native sharing and copy link, responsive navigation and an original leaf and paw logo.
+
+## V1.4 — Integrated Passion Project Storyline and Wildlife-Safe Bethlehem Community Initiative
+The homepage traces Melissa’s journey from shelter care to community action and BioRhythm. In wildlife-protection.html, #map, #reflectors, #app and #community connect the prevention work. Campaigns covers advocacy and emergency education. See docs/WEBSITE_CONTENT_GUIDE.md for release checks.
 
 ## Local preview
 Open PowerShell in this folder and run the following command. Stop with Ctrl+C.
@@ -16,10 +19,13 @@ Root HTML holds page copy. assets/css controls layout. assets/js/main.js renders
 In GitHub Desktop create or add a repository with index.html at its root, commit on main and publish. In GitHub Pages choose Deploy from a branch, main and / (root). See [publishing instructions](docs/GITHUB_PAGES_DEPLOYMENT.md).
 
 ## Limits
-JavaScript is required for navigation, data, external link configuration and sharing. HTTPS or localhost enables modern clipboard and sharing features. Google controls map access and content. There is no data submission service, automatic petition synchronization or tracking. Wildlife study results, field photography, downloads, social links and the Android concept await verified materials. The preview utility is for local use only and is unnecessary for hosting.
+JavaScript is required for navigation, data, external link configuration and sharing. HTTPS or localhost enables modern clipboard and sharing features. Google controls map access and content. There is no data submission service, automatic petition synchronization or tracking. Reflectors are under study and the app is in development. No distribution or collision reduction has been verified. The preview utility is for local use only and is unnecessary for hosting.
 
-## V1.1 research
-Research links to research-biorhythm.html (international human study) and research-animal-biorhythm.html (proposal). Keep original files outside Git. See docs/WEBSITE_CONTENT_GUIDE.md for data/research.json release permissions. The English study overview, aggregate findings and diagrams work without the original files.
+## V1.3 · Storyline Integration and Wildlife Emergency Education Resources
+
+Start with My Journey in about.html. Follow the Wildlife Neighbors Map and warning sign effort to campaigns.html#recovery. Research focuses on the BioRhythm human study. The previous animal research URL redirects to the reflection in research-biorhythm.html#animal-welfare. First-person copy awaits Melissa’s review.
+
+Use the [content guide](docs/WEBSITE_CONTENT_GUIDE.md) for the separate safety, permission and file checks before releasing the school club materials. Keep drafts, unapproved art, manuscripts and student records outside Git. Only the reviewed descriptions and professional resource links are available initially.
 
 ## V1.2 · Add activity photographs
 

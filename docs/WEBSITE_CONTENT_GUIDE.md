@@ -23,4 +23,18 @@ Only loopback previews enable controls. The preview server serves files read-onl
   - prototype → assets/images/research/biorhythm-prototype.jpg
   - paper → assets/documents/research/biorhythm-research-paper.pdf
   - presentation → assets/documents/research/biorhythm-ksef-2027-presentation.pptx
-- Use either the approved prototype slot or a managed photo for the same picture. Never include participant records. Keep the formal author order and distinguish the human study from proposed animal research.
+- Use either the approved prototype slot or a managed photo for the same picture. Never include participant records. Keep the formal author order and describe animal welfare only as a perspective informed by the human study.
+
+
+## V1.3 · Emergency education
+- Keep drafts outside the public repository, including unapproved cover art. Get the club and school’s authorization, confirm rights to individual images and logos and obtain a qualified safety review. Review captions for personal information. Verify numbers and the QR destination against the official sites each time.
+- After approval only, save corrected public PDFs at assets/documents/wildlife/card.pdf and guide.pdf. Render page one from those approved PDFs to card.png and guide.png in the same folder. Use the actual page, preserving its proportions and attribution. Set publicationApproved and safetyReviewed for that item in data/resources.json. Set previewApproved only for approved previews. Verify both view and download on campaigns.html#recovery. Get Involved links to these same sections. Flags do not protect tracked files.
+- In Photo Manager select Campaigns and choose Card activities, Guide activities, Printing and preparation, or Distribution. Keep creation and distribution separate. Use only approved images. Never add unreviewed PDFs or previews as ordinary activity photos.
+- Keep first-person passages marked as drafts until Melissa approves them. Preserve prior version history. The original Climate-Fit Habitat Mapping idea was not pursued separately because local infrastructure was already available. Current work focuses on wildlife observations, warning sign surveys and road safety advocacy. No separate animal research is planned.
+
+## V1.4 maintenance
+- Keep the four connected stages on wildlife-protection.html. About ten candidate sites and one possible sample installation are planning estimates. Require documented owner or authority permission, safety review and dated evidence before describing installation. Keep sensitive locations private.
+- In Photo Manager select Wildlife Protection for mapping, signs, sketches, prototypes, club presentations, fieldwork, approved installations, app screenshots, testing, posters, QR distribution and outreach. Use Campaigns for club education, preparation and delivery. Use approved originals and identify the stage in the caption.
+- Keep #app-access hidden until the app is available. Verify the official URL and actual QR destination, add the approved link and image, then remove hidden. Never promise live detection.
+- Add genuine field notes to data/species.json and dated activities to data/journal.json with unique IDs. Cover habitat, behavior, pilot evaluation, app testing or distribution, outreach, emergency education, rehabilitation and research only when documented. The manager uses each record ID as its album.
+- In data/impact.json use null for unverified counts. Enter only confirmed nonnegative integers after recording source, scope and date privately. Keep downloads distinct from measured users, sightings from collisions, and materials produced from copies distributed. Record verified proposal updates and responses in data/campaigns.json.

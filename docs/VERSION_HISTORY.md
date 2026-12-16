@@ -19,3 +19,17 @@ V1.0 — Initial website architecture, branding, core project pages, wildlife ma
 - Implemented local photo selection and content management features.
 - Improved future website maintenance for Melissa.
 - Preserved GitHub Pages compatibility.
+
+
+### V1.3 — Storyline Integration and Wildlife Emergency Education Resources
+
+- Connected shelter learning, veterinary programs, field observations, road safety and club education through My Journey.
+- Recorded the change from the original habitat mapping concept to Wildlife Neighbors Mapping and warning sign advocacy.
+- Retained human study results and redirected the former animal proposal URL to the welfare reflection.
+- Added separate hotline and education contacts, review gates and activity galleries for the card and guide. License status remains Planned.
+
+### V1.4 — Integrated Passion Project Storyline and Wildlife-Safe Bethlehem Community Initiative
+
+- Added a four-stage homepage journey and six linked outputs with evidence-based status labels.
+- Connected the existing map, proposed reflector pilot, neighborhood app and petition. Added activity galleries and retained the emergency resource review gates.
+- Kept the human findings separate from Melissa’s reflection on animal care. No installation, distribution or reduction in collisions is claimed.
