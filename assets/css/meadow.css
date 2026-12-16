@@ -147,3 +147,11 @@ main > #journey{padding-block:36px}
  .pathway li:not(:last-child)::after{content:"↓"}
  .pathway b{margin:0 18px 4px 0}
 }
+
+/* Animal welfare petition */
+#advocacy .starter,.petition-action span{color:#466e55}
+#campaign:not(:empty){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1vw,14px);margin:22px 0}
+#campaign>div{background:#e4f0e4;border-radius:14px;padding:18px 4px;text-align:center;line-height:1.25;font-size:clamp(13px,1.3vw,17px);text-wrap:balance}
+#campaign strong{display:block;color:var(--forest);font-size:clamp(28px,6.6vw,46px);font-weight:650;line-height:1.15;margin-bottom:6px}
+.petition-action{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+@media(max-width:360px){#campaign strong{font-size:24px}}

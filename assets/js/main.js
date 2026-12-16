@@ -78,18 +78,21 @@ load('signs','observations',(box,data)=>{
   const signs=data.filter(x=>x.type==='sign')
   if(signs.length) box.innerHTML=signs.map(s=>`<article><h3>${esc(s.location)}</h3>${[s.date,s.signType,s.condition].map(esc).join(' · ')}</article>`).join('')
 })
-load('campaign','campaigns',(box,c)=>{
-  box.innerHTML=`<p>Petition status · ${esc(c.status)}</p>
-    ${c.updates.length?'<h3>Petition updates</h3>'+c.updates.map(esc).join('<br>'):''}
-    <p id="supporters" hidden></p>
-    ${c.responses.length?'<h3>Community responses</h3>'+c.responses.map(esc).join('<br>'):''}`
-  load('supporters','impact',(el,data)=>{
-    const n=data['Petition supporters']
-    if(verifiedCount(n)){
-      el.hidden=false
-      el.textContent='Petition supporters · '+n
-    }
-  })
+load('petition-count','campaigns',(box,{reach})=>{
+  if(reach?.verifiedOn && verifiedCount(reach.verifiedSignatures)){
+    box.textContent=reach.verifiedSignatures.toLocaleString('en-US')+' Petition Signatures ↗'
+  }
+})
+load('campaign','campaigns',(box,{status,reach})=>{
+  document.getElementById('petition-status').textContent=status
+  if(!reach?.verifiedOn)return
+  const date=new Date(reach.verifiedOn+'T00:00:00Z')
+  if(!Number.isFinite(date.getTime()))return
+  const metrics=[[reach.verifiedSignatures,'Verified Signatures'],[reach.views,'Petition Views'],[reach.shares,'Shares']]
+    .filter(([n])=>verifiedCount(n))
+    .map(([n,label])=>'<div><strong>'+n.toLocaleString('en-US')+'</strong>'+label+'</div>')
+  if(!metrics.length)return
+  box.innerHTML=metrics.join('')
 })
 const credentialGroups={awards:'Research & Conservation Awards',licenses:'Licenses & Certifications',recognitions:'Relevant Recognitions'}
 for(const target of ['license','awards'])load(target,'awards',(box,{license,entries})=>{

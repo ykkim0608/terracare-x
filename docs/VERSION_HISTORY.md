@@ -33,3 +33,8 @@ V1.0 — Initial website architecture, branding, core project pages, wildlife ma
 - Added a four-stage homepage journey and six linked outputs with evidence-based status labels.
 - Connected the existing map, proposed reflector pilot, neighborhood app and petition. Added activity galleries and retained the emergency resource review gates.
 - Kept the human findings separate from Melissa’s reflection on animal care. No installation, distribution or reduction in collisions is claimed.
+
+### V1.5 — Animal Welfare Petition Correction
+
+- Corrected the earlier petition attribution. Melissa Cheon’s published petition concerns prolonged animal tethering in New York. Wildlife-Safe Bethlehem is a separate road safety initiative.
+- Linked Home, Campaigns and Get Involved to the corrected campaign. Added dated reach data and dedicated photo albums.

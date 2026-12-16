@@ -2,7 +2,7 @@ const site = {
   name: "TERRACARE X",
   founder: "Melissa Cheon",
   instagram: "https://www.instagram.com/pro_terracare/", youtube: "", form: "",
-  petition: "https://c.org/NV6Cr4sNTw",
+  petition: "https://www.change.org/p/strengthen-laws-to-restrict-animal-tethering-in-ny",
   map: "https://www.google.com/maps/d/u/0/viewer?mid=11Yiz08Nu2MB7RPEJdMTy8gxYYQ0bUfk",
   embed: "https://www.google.com/maps/d/embed?mid=11Yiz08Nu2MB7RPEJdMTy8gxYYQ0bUfk",
   rehab: "https://dec.ny.gov/nature/wildlife-health/rehabilitators",

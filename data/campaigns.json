@@ -1,5 +1,12 @@
 {
-  "status": "Ongoing",
+  "status": "Ongoing Campaign",
+  "reach": {
+    "verifiedSignatures": 672,
+    "views": 1544,
+    "shares": 167,
+    "verifiedOn": "2026-12-16",
+    "source": "Change.org petition dashboard"
+  },
   "updates": [],
   "responses": []
 }

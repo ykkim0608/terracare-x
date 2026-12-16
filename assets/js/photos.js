@@ -10,7 +10,7 @@ const albums={
     screens:'App screenshots',development:'App development',testing:'Prototype testing',
     promotion:'App promotional materials',qr:'App QR distribution materials',appOutreach:'App distribution and outreach',
     outreach:'Community advocacy'}],
-  campaigns:['Campaigns','campaigns',{petition:'Petition activities',materials:'Educational resource development',schoolClub:'School club activities',educationOutreach:'Emergency education outreach',printing:'Printing and preparation',cardActivity:'Card activities',guideActivity:'Guide activities',distribution:'Distribution',posters:'Campaign posters',community:'Community engagement'}],
+  campaigns:['Campaigns','campaigns',{petition:'Tethering petition photos',petitionPosters:'Petition posters',petitionMaterials:'Petition promotional materials',petitionOutreach:'Petition outreach',materials:'Educational resource development',schoolClub:'School club activities',educationOutreach:'Emergency education outreach',printing:'Printing and preparation',cardActivity:'Card activities',guideActivity:'Guide activities',distribution:'Distribution',posters:'Campaign posters',community:'Community engagement'}],
   archive:['Silent Species Archive','wildlife',{wildlife:'Wildlife photography',habitats:'Habitat photography'}],
   'animal-welfare':['Animal Welfare','volunteering',{shelter:'Mohawk Hudson Humane Society',camp:'Humane Hero Camp',intensive:'Veterinary Intensive',fourh:'4-H Veterinary Science',birding:'NYSYBC',rivers:'Five Rivers',club:'Animal Advocacy',rehab:'Wildlife rehabilitation study',training:'Rehabilitation training',license:'Issued license · redacted'}],
   research:['Research','research',{human:'Human research cover',animal:'Animal welfare perspective',habitat:'Wildlife Neighbors Mapping'}],
@@ -99,7 +99,7 @@ async function initPhotos(){
         slot.append(grid)
         if(id==='hero')slot.closest('.hero').classList.add('real-hero')
       }
-      if(localPhotos&&!slot.dataset.source&&id!=='hero'){
+      if(localPhotos&&!slot.dataset.source&&id!=='hero'&&!slot.closest('#advocacy')){
         slot.append(control(id,'Choose Photos · '+(albums[page][2][id]||slot.previousElementSibling?.textContent||id)))
       }
     }
